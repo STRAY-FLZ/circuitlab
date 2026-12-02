@@ -37,7 +37,9 @@ jobs:
       - name: Run tests
         run: npm run test
       - name: Build production application
-        run: npm run build
+        env:
+          PAGES_REPOSITORY: ${{ github.event.repository.name }}
+        run: npm run build -- --base="/$PAGES_REPOSITORY/"
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload production output

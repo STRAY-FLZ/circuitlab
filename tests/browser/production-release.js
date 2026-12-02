@@ -2,6 +2,7 @@
 async (page) => {
   const assert = (condition, message) => { if (!condition) throw new Error(message); };
   const appUrl = page.url().split(/[?#]/)[0];
+  const assetBase = new URL('.', appUrl).pathname;
   const homepage = 'https://stray-flz.github.io/stray-articles/';
   const errors = [];
   const missing = [];
@@ -27,7 +28,7 @@ async (page) => {
     await page.getByRole('heading', { name: '电路等效变换实验室', exact: true }).waitFor();
     const resources = await page.evaluate(() => [...globalThis.document.querySelectorAll('script[src],link[rel="stylesheet"],link[rel="icon"]')]
       .map(element => element.getAttribute('src') || element.getAttribute('href')));
-    assert(resources.every(url => url.startsWith('/circuit-equivalence-lab/')), 'Asset escaped the production project path');
+    assert(resources.every(url => url.startsWith(assetBase)), 'Asset escaped the production project path');
     assert(!resources.some(url => url.includes('/src/')), 'Production HTML referenced a development module');
     for (const resource of resources) {
       const assetResponse = await page.request.get(new URL(resource, appUrl).href);
@@ -94,8 +95,8 @@ async (page) => {
     if (new URL(appUrl).origin === new URL(homepage).origin) {
       assert(await page.evaluate(() => globalThis.document.documentElement.dataset.theme) === 'dark', 'Homepage did not inherit the application theme');
     }
-    assert(assets.some(asset => asset.url.includes('/circuit-equivalence-lab/assets/') && asset.url.endsWith('.js')), 'No production JavaScript request observed');
-    assert(assets.some(asset => asset.url.includes('/circuit-equivalence-lab/assets/') && asset.url.endsWith('.css')), 'No production stylesheet request observed');
+    assert(assets.some(asset => new URL(asset.url).pathname.startsWith(`${assetBase}assets/`) && asset.url.endsWith('.js')), 'No production JavaScript request observed');
+    assert(assets.some(asset => new URL(asset.url).pathname.startsWith(`${assetBase}assets/`) && asset.url.endsWith('.css')), 'No production stylesheet request observed');
     assert(errors.length === 0 && missing.length === 0, `Browser errors or failed requests: ${JSON.stringify({ errors, missing })}`);
     return { appUrl, resources, viewports, refresh: 'passed', returnHome: page.url(), errors, missing, assets };
   } finally {

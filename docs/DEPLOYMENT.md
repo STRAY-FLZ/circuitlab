@@ -49,17 +49,17 @@ The historical M8 evidence below remains unchanged.
 
 ## Repositories and URLs
 
-- Application: https://github.com/STRAY-FLZ/circuit-equivalence-lab
-- Application production entry: https://stray-flz.github.io/circuit-equivalence-lab/
-- Personal website: https://github.com/STRAY-FLZ/stray-articles
+- Application: https://github.com/STRAY-FLZ/circuitlab
+- Application production entry: https://stray-flz.github.io/circuitlab/
+- Legacy application entry: https://stray-flz.github.io/circuit-equivalence-lab/
+- Personal website: https://github.com/STRAY-FLZ/stray-flz.github.io/tree/main/stray-articles
 - Personal website homepage: https://stray-flz.github.io/stray-articles/
 - Tools page: https://stray-flz.github.io/stray-articles/tools/
 
 Both repositories publish from `main`. The application uses GitHub Pages with
 the **GitHub Actions** source (`build_type: workflow`). The personal website
-keeps its existing branch source (`build_type: legacy`, `main`, `/`) and
-GitHub's existing `pages build and deployment` workflow; `.nojekyll` remains
-unchanged. Its unrelated video-check workflow is not a deployment workflow.
+publishes its original site paths from the account repository's branch source
+(`build_type: legacy`, `main`, `/`) using GitHub's `pages build and deployment` workflow.
 
 ## Application workflow
 
@@ -71,7 +71,8 @@ to the `github-pages` environment. Builds have `contents: read` and `pages: read
 has `pages: write` and `id-token: write`. Pages releases are serialized without
 cancelling a running release. No custom deployment secret is required.
 
-Vite's `base` is `/circuit-equivalence-lab/`. The head script uses
+The Pages build sets Vite's `base` from the repository name (`/circuitlab/`).
+Local development still defaults to `/circuit-equivalence-lab/`. The head script uses
 `%BASE_URL%theme-init.js`; Vite rewrites application/public asset references
 under the project path. There is no client router or extra deep-link fallback.
 Refresh the documented entry URL to reload the application.
@@ -87,7 +88,7 @@ development commits are preserved as ancestors of `main`.
 3. To inspect the built project path, run `npm run preview` and open
    `http://127.0.0.1:4173/circuit-equivalence-lab/` (use the actual reported port).
 4. Commit source changes and push to `main` without a force push. Watch the
-   [application Actions page](https://github.com/STRAY-FLZ/circuit-equivalence-lab/actions)
+   [application Actions page](https://github.com/STRAY-FLZ/circuitlab/actions)
    until both build and deploy succeed for that commit.
 5. Open the public URL and verify assets, an SVG preview, a five-stage lesson,
    MathML, both themes and direct refresh. Successful push alone is insufficient.
@@ -108,7 +109,7 @@ live site in the existing Playwright CLI session before invoking the replay.
 For example, from the repository root with the CLI installed:
 
 ```powershell
-npx --package @playwright/cli playwright-cli open https://stray-flz.github.io/circuit-equivalence-lab/
+npx --package @playwright/cli playwright-cli open https://stray-flz.github.io/circuitlab/
 npx --package @playwright/cli playwright-cli run-code --filename=tests/browser/production-release.js
 npx --package @playwright/cli playwright-cli run-code --filename=tests/browser/website-integration.js
 ```
