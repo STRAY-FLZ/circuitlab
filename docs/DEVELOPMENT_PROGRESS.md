@@ -1,5 +1,9 @@
 # Development Progress
 
+**2026-12-12 — Lesson isolation (Verified).** Lesson state now belongs to a memoized
+workspace. Switching tools retains the lesson. The production entry imports the
+version field only (286.50 kB, 93.00 kB gzip). Lint, build and 800 tests passed.
+
 **2026-12-12 — Workspace code splitting (Verified).** The initial Vite entry fell
 from 746.79 to 287.69 kB (238.20 to 93.41 kB gzip). The workspace loader keeps
 visited panels mounted and prepares handoff targets together. All 800 tests passed.
