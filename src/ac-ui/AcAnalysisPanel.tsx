@@ -1,3 +1,4 @@
+import { download } from '../download'
 import { useRef, useState } from 'react'
 import { deriveElectricalNets } from '../engineering'
 import type { EngineeringProject, JsonObject, ComplexValue } from '../engineering'
@@ -41,7 +42,10 @@ export function AcAnalysisPanel({ project, sheetId, onSave, onHighlight, onCaptu
   const highlight = (anchorIds: readonly string[], text: string, componentId?: string) => onHighlight({ revision: project.revision, sheetId, anchorIds, text, ...(componentId ? { componentId } : {}) })
   function save() { try { parseAcSettings({ ...current }); onSave(current); setError('') } catch (e) { setError(e instanceof Error ? e.message : '保存失败。') } }
   async function captureResult() { if (!record || stale || !solution || !onCapture) return; setRunning(true); try { const ok = await onCapture({ project: record.input.project, configuration: record.input.configuration, result: record.result }); if (!ok) setError('关联未完成，当前结果仍保留，请检查电赛工作台提示。') } catch (e) { setError(e instanceof Error ? e.message : '关联失败。') } finally { setRunning(false) } }
-  function report() { if (!record || stale || !solution) return; const url = URL.createObjectURL(new Blob([JSON.stringify(record.result, null, 2)], { type: 'application/json;charset=utf-8' })), a = document.createElement('a'); a.href = url; a.download = 'stray-ac-report.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000) }
+  function report() {
+    if (!record || stale || !solution) return
+    download(JSON.stringify(record.result, null, 2), 'stray-ac-report.json')
+  }
   return <section className="ac-panel" aria-label="交流分析面板">
     <header><p className="eyebrow">相量 / 频率响应 / 滤波</p><h2>交流分析与滤波</h2><p>理想线性 RLC、独立电压/电流源与四类线性受控源。正弦稳态采用余弦参考：v(t) = √2 |V| cos(2πft + φ)，相量为 RMS，采用 exp(+jωt)。</p></header>
     <div className="ac-controls">{field('单频频率 / Hz', current.frequencyHz, frequencyHz => update({ ...current, frequencyHz }))}<label>交流参考节点<select aria-label="交流参考节点" value={current.referenceAnchorId ?? ''} onChange={e => { const next = { ...current }; if (e.target.value) next.referenceAnchorId = e.target.value; else delete next.referenceAnchorId; update(next) }}><option value="">模拟参考标记 / 唯一 GND 网</option>{options()}</select></label></div>

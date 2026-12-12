@@ -1,3 +1,4 @@
+import { download } from '../download'
 import { useState } from 'react'
 import { deriveElectricalNets } from '../engineering'
 import type { EngineeringProject } from '../engineering'
@@ -32,8 +33,7 @@ export function DcAnalysisPanel({ project, sheetId, initialReference = '', onHig
   async function captureResult() { if (!record || stale || !solution || !onCapture) return; setRunning(true); try { const ok = await onCapture({ project: record.input.project, configuration: record.input.configuration, result: record.result }); if (!ok) setError('关联未完成，当前结果仍保留，请检查电赛工作台提示。') } catch (e) { setError(e instanceof Error ? e.message : '关联失败。') } finally { setRunning(false) } }
   function exportReport() {
     if (!record || stale || !solution) return
-    const url = URL.createObjectURL(new Blob([JSON.stringify(record.result, null, 2)], { type: 'application/json;charset=utf-8' }))
-    const a = document.createElement('a'); a.href = url; a.download = 'stray-dc-report.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000)
+    download(JSON.stringify(record.result, null, 2), 'stray-dc-report.json')
   }
   const highlight = (anchorIds: readonly string[], text: string, componentId?: string) => onHighlight({ revision: project.revision, sheetId, anchorIds, text, ...(componentId ? { componentId } : {}) })
   return <section className="dc-panel" aria-label="直流分析面板">

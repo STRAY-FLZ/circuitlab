@@ -1,5 +1,9 @@
 # Development Progress
 
+**2026-12-12 — Download maintenance (Verified).** Seven UI components now use
+`src/download.ts` for text exports and delayed object URL cleanup. File names,
+formats and panel validation are preserved. Lint, build and 800 tests passed.
+
 **2026-10-30 — V3.4.0: Implementation Complete → Verified → Released / 10/10.
 V3 Series — Planned Milestone Complete / Closed.**
 Baseline main e96d831/public v3.3.0/322b9ee; branch

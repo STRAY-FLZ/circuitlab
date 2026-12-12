@@ -1,3 +1,4 @@
+import { download } from '../download'
 import { useCallback, useEffect, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent, Ref } from 'react'
 import { ProjectValidationError, reviseProject } from '../engineering'
@@ -211,8 +212,7 @@ export function SchematicEditor({ ref, onCapture, onSync, onSourceRevision, onOp
     if (busy) return; setBusy(true)
     try {
       const doc = await createProjectDocument(project, writer, activeAssets), text = await serializeProject(doc)
-      const url = URL.createObjectURL(new Blob([text], { type: 'application/json;charset=utf-8' })), link = document.createElement('a')
-      link.href = url; link.download = `${project.title.replace(/[<>:"/\\|?*]/g, '-') || 'circuit'}.straylab.json`; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000)
+      download(text, `${project.title.replace(/[<>:"/\\|?*]/g, '-') || 'circuit'}.straylab.json`)
       setSavedRevision(project.revision); announce('工程文件已导出，可使用“打开工程”重新载入。')
     } catch (failure) { announce(failure instanceof ProjectValidationError ? errorMessage(failure) : '导出失败，当前工程保持不变。', true) } finally { setBusy(false) }
   }

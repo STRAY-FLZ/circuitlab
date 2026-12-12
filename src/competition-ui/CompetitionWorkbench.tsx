@@ -1,3 +1,4 @@
+import { download } from '../download'
 import { useEffect, useImperativeHandle, useRef, useState } from 'react'
 import type { Ref } from 'react'
 import { createId } from '../engineering'
@@ -17,7 +18,6 @@ const emptyAlternative = () => ({ title: '', approach: '', parameters: '', advan
 const notebookFields = { objective: '实验目标', setup: '搭建与方法', parameters: '参数设置', observations: '观察与限制', problems: '遇到的问题', adjustments: '调整记录', conclusion: '实验结论', review: '复盘', nextSteps: '下一步' } as const
 const alternativeFields = { title: '方案名称', approach: '技术方法与假设', parameters: '参数选择', advantages: '预期优点', disadvantages: '预期缺点', risks: '风险', rationale: '选择依据', references: '数据手册或来源引用', revisionNote: '设计修订说明' } as const
 const number = (n: number) => Number(n.toPrecision(8)).toString()
-function download(text: string, name: string, type: string) { const url = URL.createObjectURL(new Blob([text], { type })), a = document.createElement('a'); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000) }
 export interface CompetitionWorkbenchHandle { receive: (transfer: ToolTransfer) => Promise<boolean>; sourceChanged: (projectId: string, revision: string) => void }
 export function CompetitionWorkbench({ ref, onOpenTool, onContext }: { readonly ref?: Ref<CompetitionWorkbenchHandle>; readonly onOpenTool: (document: ProjectDocumentV1, kind: ToolKind) => Promise<boolean>; readonly onContext: (value: { projectId: string; experimentId: string; title: string } | null) => void }) {
   const [document, setDocument] = useState<ProjectDocumentV1 | null>(null), documentRef = useRef<ProjectDocumentV1 | null>(null), [savedRevision, setSavedRevision] = useState('')

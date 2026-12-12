@@ -1,3 +1,4 @@
+import { download } from '../download'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { AnalysisCapture, AnalysisResult } from '../analysis'
 import { reviseProject } from '../engineering'
@@ -78,7 +79,10 @@ export function TransientPanel({ project, sheetId, assets, writer, onCommit, onP
       setStatus(accepted ? '已打开所选真实模拟波形，原始数据和来源保留。' : '目标工作区保留原数据；所选波形仍已保存在编辑器工程内。')
     } catch (e) { setError(message(e)) } finally { setRunning(false) }
   }
-  function csv() { if (!plotted || stale) return; const url = URL.createObjectURL(new Blob([exportCsv(plotted)], { type: 'text/csv;charset=utf-8' })), a = window.document.createElement('a'); a.href = url; a.download = 'stray-transient-simulated.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000) }
+  function csv() {
+    if (!plotted || stale) return
+    download(exportCsv(plotted), 'stray-transient-simulated.csv', 'text/csv;charset=utf-8')
+  }
   function preset(id: typeof transientScenarios[number]['id']) { try { const next = configureTransientExperiment(project, sheetId, id); if (!onPreset(next, project.revision)) throw Error('工程已改变，未应用教学参数。'); setForm(storedTransientSettings(next, sheetId)!); setCapture(null); setConfigError(''); setStatus('教学参数与激励/初值已作为一次事务应用；这是数学激励实验，不是物理开关接触仿真。') } catch (e) { setError(message(e)) } }
   const referenceSeries = reference && view?.series.find(s => s.entityId === reference.entityId && s.quantity === reference.quantity)
   return <section className="transient-panel" aria-label="暂态分析面板" aria-busy={running}>

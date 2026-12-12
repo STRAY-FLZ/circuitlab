@@ -1,5 +1,9 @@
 # Current Development Status
 
+**2026-12-12 — Download maintenance (Verified).** Seven UI components now use
+`src/download.ts` for text exports and delayed object URL cleanup. File names,
+formats and panel validation are preserved. Lint, build and 800 tests passed.
+
 **2026-10-30 — V3.4.0: Implementation Complete → Verified → Released;
 Z01–Z10 10/10. V3 Series — Planned Milestone Complete / Closed.**
 Application/annotated tag `v3.4.0` targets

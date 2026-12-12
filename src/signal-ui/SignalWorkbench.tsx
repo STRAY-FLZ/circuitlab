@@ -1,3 +1,4 @@
+import { download } from '../download'
 import { useImperativeHandle, useMemo, useState } from 'react'
 import type { Ref } from 'react'
 import { createId, reviseProject } from '../engineering'
@@ -15,10 +16,6 @@ const writer = { name: 'STRAY Electronics Lab', version: (JSON.parse(packageText
 const waveNames: Readonly<Record<WaveKind, string>> = { sine: '正弦波', square: '方波', triangle: '三角波', pulse: '脉冲', noise: '均匀噪声' }
 const measureNames: Readonly<Record<string, string>> = { minimum: '采样最小值', maximum: '采样最大值', peakToPeak: '峰峰值', mean: '算术平均值', totalRms: '总 RMS', acRms: '交流 RMS（去均值）', frequency: '频率估计' }
 function messageFor(error: unknown): string { return error instanceof Error ? error.message : '操作失败，当前数据保持不变。' }
-function download(text: string, name: string, type: string) {
-  const url = URL.createObjectURL(new Blob([text], { type })), link = document.createElement('a')
-  link.href = url; link.download = name; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000)
-}
 function storedFftOptions(doc: ProjectDocumentV1): SpectrumOptions {
   const extension = doc.project.extensions['org.stray.signal']
   const value = isJsonObject(extension) ? extension.fftOptions : null

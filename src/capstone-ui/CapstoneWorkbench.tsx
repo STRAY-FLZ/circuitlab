@@ -1,3 +1,4 @@
+import { download } from '../download'
 import { useEffect, useImperativeHandle, useRef, useState } from 'react'
 import type { Ref } from 'react'
 import { capstoneExperiments, createCapstoneProject, parameterChoices, readStudy, runStudy, storeStudy, studyReport } from '../capstone'
@@ -16,7 +17,6 @@ import './capstone.css'
 
 const writer = { name: 'STRAY Electronics Lab', version: (JSON.parse(packageText) as { version: string }).version }
 const fmt = (v: number | null) => v === null ? '不可用' : Number(v.toPrecision(8)).toString()
-const download = (text: string, name: string, type: string) => { const url = URL.createObjectURL(new Blob([text], { type })), a = document.createElement('a'); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000) }
 export interface CapstoneWorkbenchHandle { receive: (document: ProjectDocumentV1) => Promise<boolean> }
 export function CapstoneWorkbench({ ref, onOpen, onNavigate, onOpenSignal, onReturnCompetition }: { readonly ref?: Ref<CapstoneWorkbenchHandle>; readonly onOpenSignal: (document: ProjectDocumentV1) => Promise<boolean>; readonly onReturnCompetition?: ((document: ProjectDocumentV1) => Promise<boolean>) | undefined; readonly onOpen: (document: ProjectDocumentV1, mode?: Parameters<SchematicEditorHandle['openDocument']>[1]) => boolean; readonly onNavigate: (workspace: 'signal' | 'competition') => void }) {
   const [kind, setKind] = useState<CapstoneKind>('rc'), [document, setDocument] = useState<ProjectDocumentV1 | null>(null), [study, setStudy] = useState<CapstoneStudy | null>(null), [saved, setSaved] = useState<ProjectDocumentV1 | null>(null)
