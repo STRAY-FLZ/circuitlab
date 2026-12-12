@@ -86,8 +86,8 @@ describe('signal workbench data flow', () => {
     expect(reopened.document.project.measurements.map(d => d.id).sort()).toEqual(ids)
   })
   it('retains the active dataset across existing circuit/editor navigation', async () => {
-    render(<App />); fireEvent.click(button('信号实验室')); await generate()
-    fireEvent.click(button('原理图编辑器')); expect(screen.getByRole('application', { name: '原理图编辑画布' })).toBeVisible()
+    render(<App />); fireEvent.click(button('信号实验室')); await screen.findByRole('button', { name: '生成并分析' }); await generate()
+    fireEvent.click(button('原理图编辑器')); expect(await screen.findByRole('application', { name: '原理图编辑画布' })).toBeVisible()
     fireEvent.click(button('等效变换与课程')); expect(screen.getByRole('group', { name: '原始电路图' })).toBeVisible()
     fireEvent.click(button('信号实验室')); expect(screen.getByTestId('measurement-totalRms')).toBeVisible()
     expect(screen.getByTestId('fft-peak')).toHaveTextContent('100 Hz')

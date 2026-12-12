@@ -138,10 +138,10 @@ describe('schematic editor UI', () => {
     await waitFor(() => expect(button('C1 元件')).toBeInTheDocument())
     expect(button('C1.1 引脚')).toHaveAttribute('cx', '120')
   })
-  it('preserves editor state across V1 navigation and uses the existing theme and home link', () => {
+  it('preserves editor state across V1 navigation and uses the existing theme and home link', async () => {
     render(<App />)
     expect(screen.getByRole('group', { name: '原始电路图' })).toBeInTheDocument()
-    fireEvent.click(button('原理图编辑器')); place()
+    fireEvent.click(button('原理图编辑器')); await screen.findByRole('application', { name: '原理图编辑画布' }); place()
     fireEvent.click(screen.getByRole('switch', { name: '夜间模式' }))
     expect(document.documentElement.dataset.theme).toBe('dark')
     expect(screen.getByRole('link', { name: '返回首页' })).toHaveAttribute('href', 'https://stray-flz.github.io/stray-articles/')

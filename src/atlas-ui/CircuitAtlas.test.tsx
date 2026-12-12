@@ -61,11 +61,11 @@ describe('atlas navigation and existing workspaces', { timeout: 15000 }, () => {
     fireEvent.click(button('运算放大器频率特性实验'))
     expect(onOpen).toHaveBeenCalledWith(expect.objectContaining({ title: '有限增益运放 · 电压跟随' }), 'opamp')
   })
-  it('protects dirty editor state on cancel; confirmed open is independent and supports normal history', () => {
+  it('protects dirty editor state on cancel; confirmed open is independent and supports normal history', async () => {
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false)
-    render(<App />); fireEvent.click(button('原理图编辑器')); fireEvent.click(button('电阻 R')); fireEvent.click(screen.getByRole('application', { name: '原理图编辑画布' }), { clientX: 200, clientY: 200 })
+    render(<App />); fireEvent.click(button('原理图编辑器')); fireEvent.click(await screen.findByRole('button', { name: '电阻 R' })); fireEvent.click(screen.getByRole('application', { name: '原理图编辑画布' }), { clientX: 200, clientY: 200 })
     const originalId = button('R1 元件').getAttribute('data-component-id')
-    fireEvent.click(button('典型电路图谱')); fireEvent.click(button('在编辑器中打开'))
+    fireEvent.click(button('典型电路图谱')); fireEvent.click(await screen.findByRole('button', { name: '在编辑器中打开' }))
     expect(confirm).toHaveBeenCalledOnce(); expect(screen.getByRole('status', { name: '图谱操作状态' })).toHaveTextContent('已保留原工程')
     fireEvent.click(button('原理图编辑器')); expect(button('R1 元件')).toHaveAttribute('data-component-id', originalId)
     fireEvent.click(button('典型电路图谱')); confirm.mockReturnValue(true); fireEvent.click(button('在编辑器中打开'))
@@ -76,9 +76,9 @@ describe('atlas navigation and existing workspaces', { timeout: 15000 }, () => {
     fireEvent.click(button('撤销')); fireEvent.click(button('R1 元件')); expect(screen.getByLabelText('电阻值')).toHaveValue(100)
   })
   it('retains actual sampled signal data across atlas/editor/V1 navigation', async () => {
-    render(<App />); fireEvent.click(button('信号实验室')); fireEvent.click(button('生成并分析'))
+    render(<App />); fireEvent.click(button('信号实验室')); fireEvent.click(await screen.findByRole('button', { name: '生成并分析' }))
     await waitFor(() => expect(screen.getByTestId('measurement-totalRms')).toHaveTextContent('0.7071068 V'))
-    fireEvent.click(button('典型电路图谱')); fireEvent.click(button('在编辑器中打开'))
+    fireEvent.click(button('典型电路图谱')); fireEvent.click(await screen.findByRole('button', { name: '在编辑器中打开' }))
     expect(screen.getByTestId('editor-summary')).toHaveTextContent('2 个元件')
     fireEvent.click(button('等效变换与课程')); expect(screen.getByRole('group', { name: '原始电路图' })).toBeVisible()
     fireEvent.click(button('信号实验室')); expect(screen.getByTestId('measurement-totalRms')).toHaveTextContent('0.7071068 V')

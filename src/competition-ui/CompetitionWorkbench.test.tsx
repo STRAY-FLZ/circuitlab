@@ -10,7 +10,7 @@ import type { ProjectDocumentV1 } from '../project-format'
 const button = (name: string) => screen.getByRole('button', { name })
 beforeEach(() => { vi.spyOn(window, 'confirm').mockReturnValue(true); Object.defineProperty(window, 'matchMedia', { configurable: true, value: vi.fn().mockReturnValue({ matches: false }) }); window.localStorage.clear() })
 afterEach(() => vi.restoreAllMocks())
-async function create() { fireEvent.click(button('创建独立训练工程')); await waitFor(() => expect(screen.getByLabelText('电赛工作台状态')).toHaveTextContent('已创建独立训练工程')) }
+async function create() { fireEvent.click(await screen.findByRole('button', { name: '创建独立训练工程' })); await waitFor(() => expect(screen.getByLabelText('电赛工作台状态')).toHaveTextContent('已创建独立训练工程')) }
 describe('competition user workflow and existing tool boundary', () => {
   it('shows actual source attribution and protects an unsaved independent project', async () => {
     render(<CompetitionWorkbench onOpenTool={() => Promise.resolve(true)} onContext={() => {}} />)
@@ -35,7 +35,7 @@ describe('competition user workflow and existing tool boundary', () => {
     expect(screen.getByLabelText('交流分析状态')).toHaveTextContent('结果已过期')
   })
   it('runs the real signal engine and associates RMS plus immutable source samples', async () => {
-    render(<App />); fireEvent.click(button('电子设计竞赛')); fireEvent.change(screen.getByLabelText('搜索历史赛题'), { target: { value: '广东' } }); fireEvent.click(screen.getByRole('button', { name: /2026 G/ })); await create(); fireEvent.click(button('开始训练实验')); fireEvent.click(button('打开信号测量训练'))
+    render(<App />); fireEvent.click(button('电子设计竞赛')); fireEvent.change(await screen.findByLabelText('搜索历史赛题'), { target: { value: '广东' } }); fireEvent.click(screen.getByRole('button', { name: /2026 G/ })); await create(); fireEvent.click(button('开始训练实验')); fireEvent.click(button('打开信号测量训练'))
     await waitFor(() => expect(screen.getByLabelText('频率 / Hz')).toHaveValue(20000)); fireEvent.click(button('生成并分析'))
     await waitFor(() => expect(screen.getByTestId('measurement-totalRms')).toHaveTextContent('0.07071068 V')); fireEvent.click(button('关联到电赛实验'))
     await waitFor(() => expect(screen.getByLabelText('电赛工作台状态')).toHaveTextContent('实际结果与原始数据已关联')); fireEvent.click(button('记录本次尝试'))

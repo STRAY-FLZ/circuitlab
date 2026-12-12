@@ -1,5 +1,10 @@
 # Development Progress
 
+**2026-12-12 — Workspace code splitting (Verified).** The initial Vite entry fell
+from 746.79 to 287.69 kB (238.20 to 93.41 kB gzip). The workspace loader keeps
+visited panels mounted and prepares handoff targets together. All 800 tests passed.
+Edge verified six tabs, navigation during loading and recovery after a failed import.
+
 **2026-12-12 — Download maintenance (Verified).** Seven UI components now use
 `src/download.ts` for text exports and delayed object URL cleanup. File names,
 formats and panel validation are preserved. Lint, build and 800 tests passed.
